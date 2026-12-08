@@ -40,7 +40,7 @@ export interface RaceResultRow {
 
 export interface RaceResults {
   position: number;
-  totalTime: number;
+  totalTime: number | null;
   bestLap: number | null;
   rows: RaceResultRow[];
   trackName: string;

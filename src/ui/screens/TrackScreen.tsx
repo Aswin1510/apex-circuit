@@ -60,6 +60,10 @@ export function TrackScreen() {
           <span>Entry</span>
           <strong>{car.name}</strong>
         </div>
+        <button type="button" className="btn btn--gold track-start-shortcut" onClick={start}>
+          Start race
+          <span aria-hidden="true">→</span>
+        </button>
       </header>
 
       <div className="track-layout">
@@ -90,7 +94,7 @@ export function TrackScreen() {
           <div className="track-note">
             <span className="eyebrow">Race format</span>
             <p>
-              {RACE_LAPS} laps · {TOTAL_RACERS} cars · rolling grid start. Every lap is validated
+              {RACE_LAPS} laps · {TOTAL_RACERS} cars · standing grid start. Every lap is validated
               by six checkpoints — cut the course and the lap will not count.
             </p>
           </div>

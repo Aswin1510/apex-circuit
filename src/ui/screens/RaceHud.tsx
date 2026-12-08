@@ -156,7 +156,9 @@ export function RaceHud() {
         {!hud.wrongWay && !hud.invalidLap && hud.offTrack && (
           <div className="hud-warning hud-warning--warn">Off track</div>
         )}
-        {hud.airborne && <div className="hud-warning hud-warning--info">Airborne</div>}
+        {!hud.wrongWay && !hud.invalidLap && !hud.offTrack && hud.airborne && hud.speed > 25 && (
+          <div className="hud-warning hud-warning--info">Airborne</div>
+        )}
         {hud.drift > 0.5 && hud.speed > 45 && (
           <div className="hud-drift">Drift <span>{Math.round(hud.drift * 100)}%</span></div>
         )}

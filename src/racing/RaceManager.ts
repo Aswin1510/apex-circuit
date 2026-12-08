@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {
   DIFFICULTY_SETTINGS,
   RACE_LAPS,
+  RACE_TIME_LIMIT_SECONDS,
   TOTAL_RACERS,
   type Difficulty,
   type GraphicsSettings,
@@ -227,6 +228,14 @@ export class RaceManager {
     } else {
       this.raceTime += dt;
       if (this.countdownText && this.raceTime > 0.9) this.countdownText = '';
+      if (this.raceTime >= RACE_TIME_LIMIT_SECONDS) {
+        gameEvents.emit('race:warning', {
+          text: 'Time limit reached — race classified',
+          tone: 'warn',
+        });
+        this.finishRace();
+        return;
+      }
     }
 
     const playerControls = this.started
@@ -385,7 +394,7 @@ export class RaceManager {
 
     return {
       position: this.getPosition(this.player),
-      totalTime: this.player.state.finishTime ?? this.raceTime,
+      totalTime: this.player.state.finishTime,
       bestLap: this.player.state.bestLap,
       rows,
       trackName: this.track.config.name,

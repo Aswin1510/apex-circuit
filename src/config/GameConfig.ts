@@ -78,6 +78,12 @@ export const DIFFICULTY_SETTINGS: Record<
 export const RACE_LAPS = 3;
 export const TOTAL_RACERS = 4;
 export const CHECKPOINT_COUNT = 6;
+/**
+ * Safety net for an idle player or a tab left open: the race is classified
+ * after ten minutes so results always arrive. Finishing under the limit is
+ * unaffected.
+ */
+export const RACE_TIME_LIMIT_SECONDS = 600;
 
 export const PHYSICS = {
   fixedStep: 1 / 60,

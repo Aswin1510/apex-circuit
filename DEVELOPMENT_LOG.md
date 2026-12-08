@@ -166,6 +166,37 @@ Tests used the dev build, manual fixed-step stepping and real DOM key events
   MIT licence.
 - Captured reference screenshots in `docs/`.
 
+## 2026-12-08 — Phase 7: UI and race-flow polish
+
+- **Pause overlay visibility.** The pause screen inherited the global
+  `screen-in` opacity animation. When the test tab was occluded, the animation
+  froze at its first keyframe and the whole overlay was invisible even though
+  the panel's own styles were correct. The global screen transition is now
+  transform-only, the pause screen has no entrance animation, the panel uses a
+  transform-only keyframe, and a `prefers-reduced-motion` fallback disables the
+  transitions entirely.
+- **Short-viewport main menu.** At 800×611 the vertically centred menu panel
+  overflowed its flex row, so the entry strip overlapped the footer without a
+  scrollbar. Below 780 px high the layout now stacks from the top, uses tighter
+  title/nav spacing and scrolls if needed. Verified no overlap and no clipping.
+- **Circuit CTA.** On stacked layouts the circuit preview pushed **Start Race**
+  to y≈1018 on a 611 px viewport. Added a compact, accessible **Start Race**
+  shortcut in the circuit header at ≤980 px; the full button remains in the
+  detail panel. Verified it starts a race through the real UI.
+- **Idle-race timeout.** Added `RACE_TIME_LIMIT_SECONDS = 600`. When the player
+  has not finished after ten minutes the race is classified, a warning toast is
+  emitted, and results appear. `RaceResults.totalTime` is now nullable so an
+  unfinished player shows `--:--.---` rather than the elapsed race clock.
+- **Airborne HUD flash.** The spawn drop could briefly show the `AIRBORNE`
+  warning during the countdown. It now requires more than 25 km/h and no
+  higher-priority warning.
+- **Verification.** Drove pause → graphics switch (Medium → High) → resume →
+  pause → quit through real DOM clicks. Restart resets the countdown and
+  unpauses; quit disposes the race and returns to the menu showroom. Re-ran
+  `npm run lint`, `npm run build` and the production preview, including a
+  full menu → circuit → race → pause pass at 800×611 with no console errors or
+  warnings.
+
 ## Known limitations at the end of this pass
 
 - Real GPU frame-rate on the target hardware has not been measured; the test

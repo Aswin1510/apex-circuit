@@ -70,12 +70,14 @@
 }
 
 @keyframes screen-in {
+  /*
+   * Transform-only on purpose: an opacity keyframe can freeze at 0 in a
+   * backgrounded tab (animations are throttled), leaving the menu invisible.
+   */
   from {
-    opacity: 0;
     transform: translateY(8px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
@@ -718,6 +720,55 @@ kbd {
   background: var(--line);
 }
 
+/*
+ * Short viewports: a vertically centred panel can overflow its flex row and
+ * collide with the footer (the row cannot grow, so no scrollbar appears).
+ * Stack the menu naturally and let the screen scroll instead.
+ */
+@media (max-height: 780px) {
+  .menu-screen {
+    justify-content: flex-start;
+  }
+
+  .menu-layout {
+    flex: 0 0 auto;
+    align-items: flex-start;
+  }
+
+  .menu-panel {
+    padding-top: 10px;
+  }
+
+  .menu-title {
+    margin: 10px 0 12px;
+    font-size: clamp(44px, 8vh, 76px);
+  }
+
+  .menu-copy {
+    max-width: 560px;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  .menu-nav {
+    margin-top: 12px;
+  }
+
+  .menu-link {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .entry-strip {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .menu-footer {
+    margin-top: 12px;
+  }
+}
+
 /* ---------------------------------------------------------------- garage */
 
 .garage-screen,
@@ -1089,6 +1140,29 @@ kbd {
 .track-row__difficulty.is-advanced {
   border-color: rgba(224, 70, 70, 0.35);
   color: #f08f8f;
+}
+
+/*
+ * On stacked layouts the circuit preview and its description push the main
+ * Start Race button far below the fold, so a compact header shortcut keeps the
+ * primary action reachable without scrolling.
+ */
+.track-start-shortcut {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .track-screen .sub-header {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .track-screen .sub-header__meta {
+    display: none;
+  }
+
+  .track-start-shortcut {
+    display: inline-flex;
+  }
 }
 
 .track-note {
@@ -2505,6 +2579,38 @@ kbd {
   justify-content: center;
   background: rgba(3, 4, 6, 0.72);
   backdrop-filter: blur(8px);
+  /*
+   * The pause overlay is the only screen that mounts over an active race, so
+   * it must never depend on an entrance animation to become visible. If the
+   * tab is backgrounded while paused, browsers freeze the animation at its
+   * first keyframe (opacity: 0) and the menu would silently vanish.
+   */
+  animation: none;
+  opacity: 1;
+}
+
+.pause-panel {
+  /*
+   * Panel entrance is a transform-only animation: opacity stays 1 even if the
+   * animation never advances.
+   */
+  animation: pause-panel-in 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes pause-panel-in {
+  from {
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .pause-panel {
+    animation: none;
+  }
 }
 
 .pause-panel {

@@ -150,6 +150,8 @@ src/
 - Missing a checkpoint invalidates the lap and resets the lap timer.
 - Reverse travel builds a wrong-way warning.
 - Results classify finishers by total time and unfinished cars by laps/progress.
+- If the player has not finished after ten minutes the race is automatically
+  classified, so an idle car can never leave the session without results.
 
 ---
 
