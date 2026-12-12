@@ -12,6 +12,7 @@ Built from scratch with **Three.js**, **TypeScript**, **React**, **Vite** and **
 
 - [Features](#features)
 - [Quick start](#quick-start)
+- [Requirements and dependencies](REQUIREMENTS.md)
 - [Controls](#controls)
 - [The roster](#the-roster)
 - [The circuits](#the-circuits)
@@ -46,7 +47,9 @@ Built from scratch with **Three.js**, **TypeScript**, **React**, **Vite** and **
 
 ## Quick start
 
-Requirements: **Node.js 20+** and npm. (Developed on Node 26; CI uses Node 22 LTS.)
+Requirements: **Node.js 20.19+ or 22.12+** and **npm 10+**. The full toolchain, browser
+requirements and dependency licences are listed in [REQUIREMENTS.md](REQUIREMENTS.md).
+(Developed on Node 26; CI uses Node 22 LTS.)
 
 ```bash
 npm install
