@@ -55,6 +55,17 @@ npm run dev
 
 Open the URL Vite prints (default `http://localhost:5173/`). Click **Enter the paddock** once to unlock Web Audio, then choose a car and circuit.
 
+### Windows one-click launcher
+
+Double-click **`play.cmd`** in the project folder. It:
+
+- builds `dist/` if it is missing,
+- serves the production build on `http://localhost:5201/`,
+- listens on all interfaces so other devices on the same Wi-Fi can connect,
+- stops when its console window is closed.
+
+Pass a different port if needed: `play.cmd 8080`.
+
 ### Scripts
 
 | Command | What it does |
